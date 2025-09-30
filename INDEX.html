@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Leitura de Gráficos e Tabelas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-blue-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 md:p-8 transition-all duration-500">
+        
+        <!-- Start Screen -->
+        <div id="start-container" class="text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Quiz de Gráficos e Tabelas</h1>
+            <p class="text-md md:text-lg text-slate-600 mb-8">Teste seus conhecimentos em leitura de gráficos e tabelas. <br> As perguntas progridem nos níveis: <strong>Fácil, Médio e Difícil.</strong></p>
+            <button id="start-button" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75 transition-transform transform hover:scale-105">
+                Começar
+            </button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden">
+            <div id="question-header" class="mb-4">
+                <p id="progress-text" class="text-sm text-slate-500 mb-2">Pergunta 1 de 10</p>
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold text-slate-800">Carregando pergunta...</h2>
+            </div>
+
+            <div id="image-container" class="my-6 border rounded-lg overflow-hidden flex justify-center items-center bg-slate-50 min-h-[200px]">
+                 <img id="question-image" src="" alt="Gráfico ou Tabela da Pergunta" class="w-full h-auto object-contain max-h-96">
+            </div>
+
+            <div id="answer-options" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- As opções de resposta serão inseridas aqui via JS -->
+            </div>
+
+            <div class="mt-6 flex justify-end">
+                <button id="next-button" class="hidden bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75 transition-transform transform hover:scale-105">
+                    Próxima
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-container" class="hidden text-center">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Quiz Finalizado!</h2>
+            <p id="score-text" class="text-lg text-slate-600 mb-2">Você acertou X de Y perguntas.</p>
+            <p id="score-percentage" class="text-4xl font-extrabold text-indigo-600 mb-8">0%</p>
+            <button id="restart-button" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75 transition-transform transform hover:scale-105">
+                Refazer o Quiz
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const quizData = {
+          "questions": [
+            // --- Nível Fácil ---
+            {
+              "questionNumber": 1,
+              "question": "(Fácil) O gráfico mostra o número de gols marcados por quatro equipes. Qual equipe marcou mais gols?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'bar',data:{labels:['Leões','Tigres','Águias','Lobos'],datasets:[{label:'Gols Marcados',data:[15,22,18,12],backgroundColor:'rgba(54, 162, 235, 0.6)'}]}}",
+              "answerOptions": [
+                { "text": "Leões", "rationale": "Incorreto. A equipe Leões marcou 15 gols, mas a barra da equipe Tigres é mais alta.", "isCorrect": false },
+                { "text": "Tigres", "rationale": "Correto! A barra correspondente a Tigres é a mais alta no gráfico, indicando 22 gols, o maior número entre as equipes.", "isCorrect": true },
+                { "text": "Águias", "rationale": "Incorreto. A equipe Águias marcou 18 gols, que é menos do que a equipe Tigres.", "isCorrect": false },
+                { "text": "Lobos", "rationale": "Incorreto. A equipe Lobos teve o menor número de gols, com apenas 12.", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 2,
+              "question": "(Fácil) O gráfico de barras mostra a venda de frutas em uma feira. Qual foi a fruta menos vendida?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'bar',data:{labels:['Maçã','Banana','Laranja','Pera'],datasets:[{label:'Vendas (kg)',data:[50,80,65,40],backgroundColor:'rgba(75, 192, 192, 0.6)'}]}}",
+              "answerOptions": [
+                { "text": "Maçã", "rationale": "Incorreto. A Maçã vendeu 50kg. Observe o gráfico para encontrar a barra mais baixa.", "isCorrect": false },
+                { "text": "Banana", "rationale": "Incorreto. A Banana foi a fruta mais vendida, com a barra mais alta do gráfico (80kg).", "isCorrect": false },
+                { "text": "Laranja", "rationale": "Incorreto. A Laranja teve 65kg em vendas, mais do que a Pera.", "isCorrect": false },
+                { "text": "Pera", "rationale": "Correto! A barra correspondente à Pera é a mais baixa, representando a menor quantidade vendida (40kg).", "isCorrect": true }
+              ]
+            },
+            {
+              "questionNumber": 3,
+              "question": "(Fácil) O gráfico de pizza mostra a preferência de lanches dos alunos. Qual é o lanche preferido pela maioria?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'pie',data:{labels:['Pizza (45%)','Sanduíche (30%)','Salgado (15%)','Fruta (10%)'],datasets:[{data:[45,30,15,10],backgroundColor:['rgba(255, 99, 132, 0.6)','rgba(54, 162, 235, 0.6)','rgba(255, 206, 86, 0.6)','rgba(75, 192, 192, 0.6)']}]}}",
+              "answerOptions": [
+                { "text": "Sanduíche", "rationale": "Incorreto. O sanduíche representa 30% da preferência, mas a fatia da Pizza é maior.", "isCorrect": false },
+                { "text": "Salgado", "rationale": "Incorreto. O salgado tem uma fatia de 15%, bem menor que a da Pizza.", "isCorrect": false },
+                { "text": "Pizza", "rationale": "Correto! A fatia correspondente à Pizza é a maior do gráfico, com 45%, indicando a preferência da maioria.", "isCorrect": true },
+                { "text": "Fruta", "rationale": "Incorreto. A fruta representa a menor fatia, com apenas 10% da preferência.", "isCorrect": false }
+              ]
+            },
+            // --- Nível Médio ---
+            {
+              "questionNumber": 4,
+              "question": "(Médio) Observando o gráfico de lixo, quantos quilos foram produzidos na segunda-feira e na sexta-feira, juntos?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'bar',data:{labels:['Segunda','Quarta','Sexta'],datasets:[{label:'Produção de Lixo (kg)',data:[150,120,200],backgroundColor:'rgba(255, 159, 64, 0.6)'}]}}",
+              "answerOptions": [
+                { "text": "270 kg", "rationale": "Incorreto. Este é o resultado da soma da produção de segunda (150kg) e quarta-feira (120kg).", "isCorrect": false },
+                { "text": "320 kg", "rationale": "Incorreto. Este valor corresponde à soma da produção de quarta (120kg) e sexta-feira (200kg).", "isCorrect": false },
+                { "text": "350 kg", "rationale": "Correto! A operação necessária é somar os valores de segunda-feira (150kg) e sexta-feira (200kg), resultando em 150 + 200 = 350kg.", "isCorrect": true },
+                { "text": "200 kg", "rationale": "Incorreto. Este valor representa apenas a produção da sexta-feira.", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 5,
+              "question": "(Médio) Qual a diferença de população entre o bairro mais populoso e o menos populoso?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'bar',data:{labels:['Coroa do Meio','Siqueira Campos','Jardins','Centro'],datasets:[{label:'População',data:[25000,42000,18000,35000],backgroundColor:'rgba(153, 102, 255, 0.6)'}]}}",
+              "answerOptions": [
+                { "text": "17.000", "rationale": "Incorreto. Este valor é a diferença entre Centro (35.000) e Jardins (18.000), mas Siqueira Campos é o mais populoso.", "isCorrect": false },
+                 { "text": "24.000", "rationale": "Correto! O bairro mais populoso é Siqueira Campos (42.000) e o menos é Jardins (18.000). A diferença é 42.000 - 18.000 = 24.000.", "isCorrect": true },
+                { "text": "7.000", "rationale": "Incorreto. Este valor é a diferença entre Coroa do Meio (25.000) e Jardins (18.000).", "isCorrect": false },
+                { "text": "42.000", "rationale": "Incorreto. Este é o valor da população do bairro mais populoso, não a diferença solicitada.", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 6,
+              "question": "(Médio) Qual foi a variação de temperatura entre o horário mais quente e o mais frio registrado no gráfico?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'line',data:{labels:['6h','9h','12h','15h','18h'],datasets:[{label:'Temperatura (°C)',data:[24,27,31,29,26],fill:false,borderColor:'rgb(255, 99, 132)'}]}}",
+              "answerOptions": [
+                { "text": "4°C", "rationale": "Incorreto. Esta é a variação entre 9h (27°C) e 6h (24°C).", "isCorrect": false },
+                { "text": "5°C", "rationale": "Incorreto. Esta é a variação entre o pico de 12h (31°C) e o final do dia às 18h (26°C).", "isCorrect": false },
+                { "text": "7°C", "rationale": "Correto! O horário mais quente foi às 12h (31°C) e o mais frio foi às 6h (24°C). A variação é 31 - 24 = 7°C.", "isCorrect": true },
+                { "text": "31°C", "rationale": "Incorreto. Este é o valor da temperatura máxima, não a variação (diferença) entre a máxima e a mínima.", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 7,
+              "question": "(Médio) Em qual período houve o maior aumento no número de alunos matriculados?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'line',data:{labels:[2021,2022,2023,2024],datasets:[{label:'Alunos Matriculados',data:[300,350,450,500],fill:false,borderColor:'rgb(54, 162, 235)'}]}}",
+              "answerOptions": [
+                { "text": "2021 para 2022", "rationale": "Incorreto. Neste período, o aumento foi de 50 alunos (350 - 300). A linha do gráfico está menos inclinada aqui do que no período seguinte.", "isCorrect": false },
+                { "text": "2022 para 2023", "rationale": "Correto! O aumento neste período foi de 100 alunos (450 - 350), o maior registrado. Note que a linha do gráfico está mais íngreme neste trecho.", "isCorrect": true },
+                { "text": "2023 para 2024", "rationale": "Incorreto. Neste período, o aumento foi de 50 alunos (500 - 450), menor que o de 2022-2023.", "isCorrect": false },
+                { "text": "O aumento foi igual", "rationale": "Incorreto. A inclinação da linha muda, indicando que os aumentos anuais foram diferentes.", "isCorrect": false }
+              ]
+            },
+            // --- Nível Difícil ---
+            {
+              "questionNumber": 8,
+              "question": "(Difícil) O gráfico mostra os livros lidos por 4 amigos. Qual a média de livros lidos por pessoa no grupo?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'bar',data:{labels:['João','Maria','Pedro','Sofia'],datasets:[{label:'Livros Lidos',data:[10,15,12,13],backgroundColor:'rgba(255, 99, 132, 0.6)'}]}}",
+              "answerOptions": [
+                { "text": "50", "rationale": "Incorreto. Este é o número total de livros lidos (10+15+12+13), mas para encontrar a média é preciso dividir esse total pelo número de amigos (4).", "isCorrect": false },
+                { "text": "12.5", "rationale": "Correto! A média é a soma de todos os valores dividida pelo número de valores. Soma: 10+15+12+13 = 50. Divisão: 50 / 4 = 12.5.", "isCorrect": true },
+                { "text": "15", "rationale": "Incorreto. Este é o valor máximo de livros lidos (por Maria), não a média do grupo.", "isCorrect": false },
+                { "text": "12", "rationale": "Incorreto. Este valor está próximo da média, mas não é o cálculo exato.", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 9,
+              "question": "(Difícil) Se o crescimento de matrículas entre 2023 e 2024 se mantiver, qual a projeção para 2025?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'line',data:{labels:[2021,2022,2023,2024],datasets:[{label:'Alunos Matriculados',data:[300,350,450,500],fill:false,borderColor:'rgb(54, 162, 235)'}]}}",
+              "answerOptions": [
+                 { "text": "500 alunos", "rationale": "Incorreto. Este é o número de alunos em 2024. A projeção para 2025 deve ser maior se o crescimento se mantiver.", "isCorrect": false },
+                 { "text": "550 alunos", "rationale": "Correto! Primeiro, calcula-se o crescimento de 2023 (450) para 2024 (500), que é de 50 alunos. Mantendo esse crescimento, a projeção para 2025 é 500 + 50 = 550.", "isCorrect": true },
+                 { "text": "600 alunos", "rationale": "Incorreto. Este resultado viria de um crescimento de 100 alunos, que ocorreu de 2022 para 2023, não de 2023 para 2024.", "isCorrect": false },
+                 { "text": "525 alunos", "rationale": "Incorreto. Este número não corresponde à taxa de crescimento observada no último período do gráfico.", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 10,
+              "question": "(Difícil) A família com renda de R$ 3.000,00 quer economizar, cortando 10% dos gastos com 'Alimentação'. Quanto eles economizariam por mês?",
+              "imageUrl": "https://quickchart.io/chart?bkg=white&c={type:'pie',data:{labels:['Moradia (40%)','Alimentação (30%)','Transporte (15%)','Outros (15%)'],datasets:[{data:[40,30,15,15],backgroundColor:['rgba(255, 99, 132, 0.6)','rgba(54, 162, 235, 0.6)','rgba(255, 206, 86, 0.6)','rgba(153, 102, 255, 0.6)']}]}}",
+              "answerOptions": [
+                 { "text": "R$ 300,00", "rationale": "Incorreto. Este valor corresponde a 10% da renda total (R$ 3.000), mas a pergunta pede 10% do valor gasto com Alimentação.", "isCorrect": false },
+                 { "text": "R$ 900,00", "rationale": "Incorreto. Este é o valor total gasto com Alimentação (30% de R$ 3.000), não o valor da economia de 10% sobre esse gasto.", "isCorrect": false },
+                 { "text": "R$ 90,00", "rationale": "Correto! Primeiro, calcula-se o gasto com Alimentação: 30% de 3000 = R$ 900. Depois, calcula-se 10% desse valor para encontrar a economia: 10% de 900 = R$ 90.", "isCorrect": true },
+                 { "text": "R$ 270,00", "rationale": "Incorreto. Este seria o valor restante do gasto com alimentação após o corte (900 - 90), não o valor economizado.", "isCorrect": false }
+              ]
+            }
+          ]
+        };
+        
+        const startContainer = document.getElementById('start-container');
+        const startButton = document.getElementById('start-button');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const questionText = document.getElementById('question-text');
+        const questionImage = document.getElementById('question-image');
+        const answerOptionsContainer = document.getElementById('answer-options');
+        const nextButton = document.getElementById('next-button');
+        const restartButton = document.getElementById('restart-button');
+        const progressText = document.getElementById('progress-text');
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            nextButton.textContent = 'Próxima';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            // Remove feedback from previous question
+            const oldFeedbacks = document.querySelectorAll('.feedback-rationale');
+            oldFeedbacks.forEach(fb => fb.remove());
+
+            const currentQuestion = quizData.questions[currentQuestionIndex];
+            progressText.textContent = `Pergunta ${currentQuestionIndex + 1} de ${quizData.questions.length}`;
+            questionText.textContent = currentQuestion.question;
+            questionImage.src = currentQuestion.imageUrl;
+            answerOptionsContainer.innerHTML = '';
+
+            currentQuestion.answerOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.innerHTML = option.text;
+                button.dataset.correct = option.isCorrect;
+                button.dataset.rationale = option.rationale;
+                button.className = 'w-full text-left p-4 border-2 border-slate-300 rounded-lg hover:bg-indigo-50 hover:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all duration-200';
+                button.onclick = (e) => selectAnswer(e.target);
+                answerOptionsContainer.appendChild(button);
+            });
+
+            nextButton.classList.add('hidden');
+        }
+        
+        function selectAnswer(selectedButton) {
+            const isCorrect = selectedButton.dataset.correct === 'true';
+            const rationale = selectedButton.dataset.rationale;
+
+            if (isCorrect) {
+                score++;
+            }
+
+            Array.from(answerOptionsContainer.children).forEach(button => {
+                button.disabled = true; // Disable all buttons
+                const correct = button.dataset.correct === 'true';
+
+                // Base style reset
+                button.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-500');
+
+                if (correct) {
+                    button.classList.add('bg-teal-100', 'border-teal-500', 'text-teal-800', 'font-semibold');
+                } else if (button === selectedButton) {
+                    button.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
+                }
+            });
+            
+            // Add rationale feedback in a new div below the options
+            const feedbackContainer = document.createElement('div');
+            feedbackContainer.className = 'feedback-rationale mt-4';
+            
+            const feedbackEl = document.createElement('p');
+            feedbackEl.className = 'text-sm p-3 rounded-lg';
+            feedbackEl.innerHTML = rationale;
+            
+            if (isCorrect) {
+                feedbackEl.classList.add('bg-teal-100', 'text-teal-900');
+            } else {
+                 feedbackEl.classList.add('bg-rose-100', 'text-rose-900');
+            }
+            
+            feedbackContainer.appendChild(feedbackEl);
+            answerOptionsContainer.parentNode.insertBefore(feedbackContainer, nextButton.parentNode);
+
+
+            nextButton.classList.remove('hidden');
+            if (currentQuestionIndex === quizData.questions.length - 1) {
+                nextButton.textContent = 'Ver Resultados';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+
+            const scoreText = document.getElementById('score-text');
+            const scorePercentage = document.getElementById('score-percentage');
+            const percentage = Math.round((score / quizData.questions.length) * 100);
+
+            scoreText.textContent = `Você acertou ${score} de ${quizData.questions.length} perguntas.`;
+            scorePercentage.textContent = `${percentage}%`;
+        }
+        
+        startButton.addEventListener('click', () => {
+            startContainer.classList.add('hidden');
+            startQuiz();
+        });
+
+        nextButton.addEventListener('click', () => {
+             // Remove feedback from previous question
+            const oldFeedbacks = document.querySelectorAll('.feedback-rationale');
+            oldFeedbacks.forEach(fb => fb.remove());
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        restartButton.addEventListener('click', startQuiz);
+
+    </script>
+</body>
+</html>
+
+
